@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>有賀書店 - 光射す学び舎で、一生ものの物語を。</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <style>
+        /* 基本フォント設定 */
+        body {
+            font-family: 'Noto Sans JP', sans-serif;
+            background-color: #F8FAFC; /* bg-slate-50 */
+        }
+        /* 見出し用フォント */
+        h1, h2, h3, .font-display {
+            font-family: 'Playfair Display', serif;
+        }
+        /* テーマカラー設定 */
+        .theme-dark { background-color: #1E3A8A; color: #F8FAFC; } /* blue-900 */
+        .theme-accent { background-color: #FBBF24; } /* amber-400 */
+        .text-theme-dark { color: #1E3A8A; }
+        .text-theme-accent { color: #FBBF24; }
+        .border-theme-accent { border-color: #FBBF24; }
+
+        /* ローディングスピナー */
+        .loader {
+            width: 48px;
+            height: 48px;
+            border: 5px solid rgba(255, 255, 255, 0.3);
+            border-bottom-color: #FBBF24; /* amber-400 */
+            border-radius: 50%;
+            display: inline-block;
+            box-sizing: border-box;
+            animation: rotation 1s linear infinite;
+        }
+        @keyframes rotation {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        /* 画像コンテナ */
+        .image-container {
+            position: relative;
+            width: 100%;
+            background-color: #e2e8f0; /* bg-slate-200 */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 250px; /* 最小高さを確保 */
+        }
+        .image-container img {
+            opacity: 0;
+            transition: opacity 0.5s ease-in-out;
+        }
+        .image-container img.loaded {
+            opacity: 1;
+        }
+        .image-container .loader-container {
+            position: absolute;
+        }
+    </style>
+</head>
+<body class="text-slate-700">
+
+    <!-- ヘッダー -->
+    <header class="bg-white shadow-md sticky top-0 z-50">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <h1 class="text-2xl font-bold text-theme-dark font-display">有賀書店</h1>
+            <nav class="hidden md:flex space-x-8">
+                <a href="#concept" class="hover:text-theme-accent transition">コンセプト</a>
+                <a href="#menu" class="hover:text-theme-accent transition">おすすめ</a>
+                <a href="#gallery" class="hover:text-theme-accent transition">ギャラリー</a>
+                <a href="#faq" class="hover:text-theme-accent transition">よくある質問</a>
+                <a href="#info" class="hover:text-theme-accent transition">店舗情報</a>
+            </nav>
+            <button id="mobile-menu-button" class="md:hidden">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+            </button>
+        </div>
+        <!-- モバイルメニュー -->
+        <div id="mobile-menu" class="hidden md:hidden px-6 pb-4">
+            <a href="#concept" class="block py-2 hover:text-theme-accent transition">コンセプト</a>
+            <a href="#menu" class="block py-2 hover:text-theme-accent transition">おすすめ</a>
+            <a href="#gallery" class="block py-2 hover:text-theme-accent transition">ギャラリー</a>
+            <a href="#faq" class="block py-2 hover:text-theme-accent transition">よくある質問</a>
+            <a href="#info" class="block py-2 hover:text-theme-accent transition">店舗情報</a>
+        </div>
+    </header>
+
+    <main>
+        <!-- ヒーローセクション -->
+        <section class="relative h-[70vh] min-h-[450px] flex items-center justify-center text-white text-center">
+            <div class="absolute inset-0 bg-black opacity-50"></div>
+            <div class="image-container absolute inset-0 -z-10">
+                <div class="loader-container"><div class="loader"></div></div>
+                <img id="hero-image" class="w-full h-full object-cover" alt="有賀書店の壮麗な外観">
+            </div>
+            <div class="relative z-10 p-4">
+                <h2 class="text-4xl md:text-6xl font-bold leading-tight mb-4 font-display drop-shadow-lg">
+                    光射す学び舎で、<br>一生ものの物語を。
+                </h2>
+                <p class="text-lg md:text-xl drop-shadow-md">有賀書店が、あなたの知的好奇心を照らします。</p>
+            </div>
+        </section>
+
+        <!-- コンセプトセクション -->
+        <section id="concept" class="py-16 md:py-24 bg-white">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-12">
+                    <h2 class="text-4xl font-bold text-theme-dark font-display">CONCEPT</h2>
+                    <p class="text-theme-accent font-semibold">私たちの想い</p>
+                    <div class="w-24 h-1 theme-accent mx-auto mt-2"></div>
+                </div>
+                <div class="grid md:grid-cols-2 gap-12 items-center">
+                    <div class="image-container rounded-lg shadow-lg overflow-hidden aspect-video">
+                        <div class="loader-container"><div class="loader"></div></div>
+                        <img id="concept-image" class="w-full h-full object-cover" alt="知のサンクチュアリを表現する店内の様子">
+                    </div>
+                    <div>
+                        <h3 class="text-2xl font-bold text-theme-dark mb-4">本と建築が織りなす、知のサンクチュアリ。</h3>
+                        <p class="leading-relaxed">
+                            有賀書店は、単に本を売る場所ではありません。<br>
+                            壮麗な建築空間の中で、物語や知識と出会う「体験」を提供する地域の文化発信拠点です。<br>
+                            外観の輝きは知性の輝きを象徴し、一歩足を踏み入れると、静寂と無数の物語に包まれた別世界が広がります。ページをめくるごとに、新しい世界と出会う喜びをお届けします。
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- メニューセクション -->
+        <section id="menu" class="py-16 md:py-24">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-12">
+                    <h2 class="text-4xl font-bold text-theme-dark font-display">RECOMMEND</h2>
+                    <p class="text-theme-accent font-semibold">おすすめ</p>
+                    <div class="w-24 h-1 theme-accent mx-auto mt-2"></div>
+                </div>
+                <div class="grid md:grid-cols-3 gap-8">
+                    <!-- 商品 1 -->
+                    <div class="bg-white rounded-lg shadow-lg overflow-hidden transform hover:-translate-y-2 transition-transform duration-300">
+                        <div class="image-container aspect-video">
+                            <div class="loader-container"><div class="loader"></div></div>
+                            <img id="product-image-1" class="w-full h-full object-cover" alt="プレミアム装丁版の美しい本">
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-bold text-theme-dark mb-2">"館主セレクト" プレミアム装丁版</h3>
+                            <p class="text-sm leading-relaxed">古今東西の名作を、特別な装丁で。書斎に飾りたくなるような美しい本を、館主自らが選び抜きました。贈り物にも最適です。</p>
+                        </div>
+                    </div>
+                    <!-- 商品 2 -->
+                    <div class="bg-white rounded-lg shadow-lg overflow-hidden transform hover:-translate-y-2 transition-transform duration-300">
+                        <div class="image-container aspect-video">
+                            <div class="loader-container"><div class="loader"></div></div>
+                            <img id="product-image-2" class="w-full h-full object-cover" alt="静寂の読書室">
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-bold text-theme-dark mb-2">"静寂の読書室" 利用権</h3>
+                            <p class="text-sm leading-relaxed">2階の特別な空間で、購入した本を心ゆくまで楽しめるチケット。こだわりの椅子と静寂の中、特別な一杯のコーヒーと共にお過ごしいただけます。</p>
+                        </div>
+                    </div>
+                    <!-- 商品 3 -->
+                    <div class="bg-white rounded-lg shadow-lg overflow-hidden transform hover:-translate-y-2 transition-transform duration-300">
+                        <div class="image-container aspect-video">
+                            <div class="loader-container"><div class="loader"></div></div>
+                            <img id="product-image-3" class="w-full h-full object-cover" alt="オリジナル万年筆とインク">
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-bold text-theme-dark mb-2">オリジナル万年筆 "物語の雫"</h3>
+                            <p class="text-sm leading-relaxed">書店の輝きをイメージしたゴールドのインクと、書き味にこだわった万年筆のセット。あなた自身の物語を紡ぎ出すための特別な一本です。</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- ギャラリーセクション -->
+        <section id="gallery" class="py-16 md:py-24 bg-white">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-12">
+                    <h2 class="text-4xl font-bold text-theme-dark font-display">GALLERY</h2>
+                    <p class="text-theme-accent font-semibold">店内の風景</p>
+                    <div class="w-24 h-1 theme-accent mx-auto mt-2"></div>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <div class="md:col-span-2">
+                        <div class="image-container rounded-lg shadow-lg overflow-hidden aspect-video">
+                            <div class="loader-container"><div class="loader"></div></div>
+                            <img id="gallery-image-1" class="w-full h-full object-cover" alt="夜に輝く書店の外観">
+                        </div>
+                         <p class="text-center mt-2 font-semibold">光と影が創り出す建築美</p>
+                    </div>
+                    <div>
+                        <div class="image-container rounded-lg shadow-lg overflow-hidden aspect-video">
+                            <div class="loader-container"><div class="loader"></div></div>
+                            <img id="gallery-image-2" class="w-full h-full object-cover" alt="壮大な螺旋階段と本棚">
+                        </div>
+                         <p class="text-center mt-2 font-semibold">知の回廊</p>
+                    </div>
+                    <div class="md:col-span-3">
+                        <div class="image-container rounded-lg shadow-lg overflow-hidden aspect-[21/9]">
+                            <div class="loader-container"><div class="loader"></div></div>
+                            <img id="gallery-image-3" class="w-full h-full object-cover" alt="窓辺で本を読む女性">
+                        </div>
+                        <p class="text-center mt-2 font-semibold">本と過ごす豊かな時間</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FAQセクション -->
+        <section id="faq" class="py-16 md:py-24">
+            <div class="container mx-auto px-6 max-w-4xl">
+                <div class="text-center mb-12">
+                    <h2 class="text-4xl font-bold text-theme-dark font-display">Q & A</h2>
+                    <p class="text-theme-accent font-semibold">よくあるご質問</p>
+                    <div class="w-24 h-1 theme-accent mx-auto mt-2"></div>
+                </div>
+                <div class="space-y-4">
+                    <div class="bg-white rounded-lg shadow-md">
+                        <button class="w-full flex justify-between items-center p-5 text-left font-semibold text-theme-dark faq-toggle">
+                            <span>駐車場はありますか？</span>
+                            <span class="transform transition-transform duration-300">&darr;</span>
+                        </button>
+                        <div class="px-5 pb-5 text-gray-600 hidden">
+                            <p>はい、店舗裏手に30台分の無料専用駐車場がございます。遠方からお越しのお客様もご安心ください。</p>
+                        </div>
+                    </div>
+                    <div class="bg-white rounded-lg shadow-md">
+                        <button class="w-full flex justify-between items-center p-5 text-left font-semibold text-theme-dark faq-toggle">
+                            <span>カフェだけの利用も可能ですか？</span>
+                            <span class="transform transition-transform duration-300">&darr;</span>
+                        </button>
+                        <div class="px-5 pb-5 text-gray-600 hidden">
+                           <p>もちろん可能です。こだわりのコーヒーや季節のスイーツをご用意しておりますので、お気軽にお立ち寄りください。</p>
+                        </div>
+                    </div>
+                    <div class="bg-white rounded-lg shadow-md">
+                        <button class="w-full flex justify-between items-center p-5 text-left font-semibold text-theme-dark faq-toggle">
+                            <span>古本の買取は行っていますか？</span>
+                            <span class="transform transition-transform duration-300">&darr;</span>
+                        </button>
+                        <div class="px-5 pb-5 text-gray-600 hidden">
+                            <p>申し訳ございませんが、当店では新刊および厳選した書籍のみを取り扱っており、古本の買取は行っておりません。</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 店舗情報セクション -->
+        <section id="info" class="py-16 md:py-24 bg-white">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-12">
+                    <h2 class="text-4xl font-bold text-theme-dark font-display">INFORMATION</h2>
+                    <p class="text-theme-accent font-semibold">店舗情報</p>
+                    <div class="w-24 h-1 theme-accent mx-auto mt-2"></div>
+                </div>
+                <div class="grid md:grid-cols-2 gap-12">
+                    <div class="bg-slate-50 p-8 rounded-lg">
+                        <h3 class="text-2xl font-bold text-theme-dark mb-6 font-display">有賀書店</h3>
+                        <div class="space-y-4">
+                            <p><strong>住所:</strong> 長野県木曽郡上松町1-1</p>
+                            <p><strong>営業時間:</strong> 10:00 - 19:00</p>
+                            <p><strong>定休日:</strong> 火曜日、年末年始</p>
+                            <p><strong>電話番号:</strong> 0264-12-3456</p>
+                            <p><strong>アクセス:</strong> JR中央本線「上松駅」より徒歩15分</p>
+                        </div>
+                    </div>
+                    <div class="bg-slate-200 rounded-lg shadow-md h-80 flex items-center justify-center text-slate-500 overflow-hidden">
+                        <!-- Google Maps iFrame Placeholder -->
+                         <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d25761.37877478317!2d137.6841216345459!3d35.77665476307374!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x601d1264c6a8b79b%3A0xe23f6e1f03223165!2z5LiK5p2x55yM5pyo5ZCR6YOh5LiK5p2x55S6!5e0!3m2!1sja!2sjp!4v1683870000000!5m2!1sja!2sjp" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- フッター -->
+    <footer class="theme-dark py-6">
+        <div class="container mx-auto px-6 text-center text-slate-400">
+            <p>&copy; <span id="copyright-year"></span> 有賀書店. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+<script type="module">
+    // --- 基本的なUIの動作 ---
+    // モバイルメニューのトグル
+    const mobileMenuButton = document.getElementById('mobile-menu-button');
+    const mobileMenu = document.getElementById('mobile-menu');
+    mobileMenuButton.addEventListener('click', () => {
+        mobileMenu.classList.toggle('hidden');
+    });
+
+    // FAQのアコーディオン
+    const faqToggles = document.querySelectorAll('.faq-toggle');
+    faqToggles.forEach(toggle => {
+        toggle.addEventListener('click', () => {
+            const answer = toggle.nextElementSibling;
+            const arrow = toggle.querySelector('span:last-child');
+            answer.classList.toggle('hidden');
+            arrow.classList.toggle('rotate-180');
+        });
+    });
+
+    // コピーライトの年を動的に設定
+    document.getElementById('copyright-year').textContent = new Date().getFullYear();
+
+    // --- AI画像生成処理 ---
+    const apiKey = ""; // APIキーは空のままにします
+
+    const imagesToGenerate = [
+        {
+            id: 'hero-image',
+            prompt: 'A magnificent, award-winning modern bookstore building in a quiet rural landscape, costing 100 million yen. The facade is made of glass and shimmering gold metal, glowing in the late afternoon sun. Epic, photorealistic, wide-angle architectural photography.'
+        },
+        {
+            id: 'concept-image',
+            prompt: 'Inside the luxurious bookstore, a quiet and solemn sanctuary of knowledge. High ceilings, vast bookshelves reaching the sky, and comfortable leather armchairs are placed in the soft light from the windows. A sense of calm and intellectual curiosity.'
+        },
+        {
+            id: 'product-image-1',
+            prompt: 'A close-up shot of a beautifully crafted, leather-bound classic book with gold foil lettering. It rests on a dark wood table, with soft, dramatic lighting highlighting its texture and quality. Luxurious and timeless.'
+        },
+        {
+            id: 'product-image-2',
+            prompt: 'A sophisticated private reading room with a large window overlooking a green garden. A stylish mid-century modern armchair, a small side table with a cup of coffee. The atmosphere is quiet, serene, and perfect for immersion in a book.'
+        },
+        {
+            id: 'product-image-3',
+            prompt: 'An elegant fountain pen and an ink bottle on an open notebook. The ink is a deep, shimmering gold, reflecting the bookstore\'s theme. The nib of the pen has a delicate engraving. Macro shot, shallow depth of field, sophisticated.'
+        },
+        {
+            id: 'gallery-image-1',
+            prompt: 'The bookstore\'s stunning exterior illuminated at night. The golden structure glows warmly against the dark blue twilight sky, reflecting in a small pond in front. A landmark of light. Long exposure, cinematic.'
+        },
+        {
+            id: 'gallery-image-2',
+            prompt: 'A grand spiral staircase made of dark wood and iron in the center of the bookstore, surrounded by towering bookshelves. The perspective is looking up, emphasizing the scale and grandeur of the space. Architectural interior shot.'
+        },
+        {
+            id: 'gallery-image-3',
+            prompt: 'A young woman sits in a cozy reading nook by a window, completely absorbed in a book. Sunlight streams in, illuminating dust motes in the air. The mood is peaceful, warm, and captures the joy of reading.'
+        }
+    ];
+
+    async function generateImageWithRetry(prompt, retries = 3, delay = 1000) {
+        // gemini-2.5-flash-image-previewモデルを使用
+        const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-image-preview:generateContent?key=${apiKey}`;
+        const payload = {
+            contents: [{
+                parts: [{ text: prompt }]
+            }],
+            generationConfig: {
+                responseModalities: ['IMAGE']
+            },
+        };
+
+        for (let i = 0; i < retries; i++) {
+            try {
+                const response = await fetch(apiUrl, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+                if (!response.ok) {
+                    throw new Error(`API request failed with status ${response.status}`);
+                }
+                const result = await response.json();
+                const base64Data = result?.candidates?.[0]?.content?.parts?.find(p => p.inlineData)?.inlineData?.data;
+                if (!base64Data) {
+                    throw new Error("No image data found in response.");
+                }
+                return `data:image/png;base64,${base64Data}`;
+            } catch (error) {
+                console.error(`Attempt ${i + 1} failed for prompt "${prompt}":`, error);
+                if (i < retries - 1) {
+                    await new Promise(res => setTimeout(res, delay * (i + 1))); // Exponential backoff
+                } else {
+                    return null; // All retries failed
+                }
+            }
+        }
+        return null;
+    }
+
+    async function loadImagesSequentially() {
+        for (const imageInfo of imagesToGenerate) {
+            const imgElement = document.getElementById(imageInfo.id);
+            const container = imgElement.parentElement;
+            const loader = container.querySelector('.loader-container');
+
+            try {
+                const imageUrl = await generateImageWithRetry(imageInfo.prompt);
+                if (imageUrl) {
+                    imgElement.src = imageUrl;
+                    // 画像の読み込み完了を待ってからローダーを消す
+                    imgElement.onload = () => {
+                        loader.style.display = 'none';
+                        imgElement.classList.add('loaded');
+                    };
+                    // 読み込みエラー時のフォールバック
+                    imgElement.onerror = () => {
+                         loader.innerHTML = '<p class="text-xs text-red-500 text-center">画像表示エラー</p>';
+                    }
+                } else {
+                    // 画像生成に失敗した場合
+                    loader.innerHTML = '<p class="text-xs text-red-500 text-center">画像生成エラー</p>';
+                }
+            } catch (error) {
+                console.error(`Failed to process image ${imageInfo.id}:`, error);
+                const loader = container.querySelector('.loader-container');
+                loader.innerHTML = '<p class="text-xs text-red-500 text-center">処理エラー</p>';
+            }
+        }
+    }
+
+    // ウィンドウがロードされたら画像の逐次生成を開始
+    window.onload = loadImagesSequentially;
+</script>
+</body>
+</html>
